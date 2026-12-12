@@ -2,21 +2,24 @@
 
 Sistema próprio de pedidos e gestão da Sol & Mar Pizzaria.
 
-## Objetivo
+## Estrutura atual
+- Cardápio digital responsivo com seleção de tamanhos e sacola.
+- Painel administrativo inicial em preparação.
+- API de criação de pedidos com validação de produtos, tamanhos, bairro e taxa no servidor.
+- Supabase preparado com catálogo, bairros, pedidos, itens, perfis, auditoria e fila de impressão.
 
-- Cardápio digital responsivo.
-- Painel administrativo e de funcionários com permissões distintas.
-- Pedidos de site, WhatsApp e balcão centralizados.
-- Pagamentos por PIX, dinheiro e cartão na entrega.
-- Taxas de entrega configuráveis por bairro.
-- Histórico de pedidos e suporte à impressão de comandas.
+## Desenvolvimento
+```bash
+npm install
+npm run dev
+```
 
-## Tecnologias planejadas
+## Variáveis de ambiente
+Configure no servidor/Vercel:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (segredo exclusivamente server-side; nunca usar prefixo NEXT_PUBLIC_)
 
-- Next.js
-- Supabase
-- Vercel
+Use `.env.example` como referência. Nunca publique chaves privadas.
 
-## Status
-
-Projeto inicializado. A aplicação ainda não foi implantada e as integrações de pagamento, WhatsApp e impressão precisam ser configuradas e testadas.
+## Importante
+O recebimento de pedidos online permanece desativado no banco até concluir autenticação, validação operacional e testes. A impressão exige identificar a impressora térmica e instalar um agente local compatível.
