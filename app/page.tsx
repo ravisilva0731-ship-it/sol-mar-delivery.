@@ -160,7 +160,7 @@ export default function Home() {
           return <article className="food-product" key={product.id}>
             <div className="food-product-photo">{product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy"/> : <div className="food-product-placeholder">🍕</div>}<span className="food-product-tag">SOL & MAR</span></div>
             <div className="food-product-body"><div className="food-product-name"><h4>{product.name}</h4></div><p>{product.description || "Preparado na hora, com ingredientes selecionados."}</p><div className="food-price-from">Preço <b>{money(currentPrice)}</b></div>
-              <div className="food-product-buy"><label><small>ESCOLHA O TAMANHO</small><select aria-label={"Tamanho de " + product.name} value={currentSize} onChange={(event) => setSelectedSizes((state) => ({ ...state, [product.id]: event.target.value as "Média" | "Grande" }))}>{sizes.map((size) => <option key={size.id} value={size.size_name}>{size.size_name} — {money(size.price)}</option>)}</select></label><button disabled={!acceptingOrders || !sizes.length} onClick={() => add(product)}><span>+</span> Adicionar</button></div>
+              <div className="food-product-buy"><label><small>ESCOLHA O TAMANHO</small><select aria-label={"Tamanho de " + product.name} value={currentSize} onChange={(event) => setSelectedSizes((state) => ({ ...state, [product.id]: event.target.value as "Média" | "Grande" }))}>{sizes.map((size) => <option key={size.id} value={size.size_name}>{size.size_name} — {money(size.price)}</option>)}</select></label><button disabled={!sizes.length} onClick={() => add(product)}><span>+</span> Adicionar</button></div>
             </div>
           </article>;
         })}</div>}
