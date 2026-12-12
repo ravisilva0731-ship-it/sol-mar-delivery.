@@ -126,7 +126,7 @@ export default function Home() {
   return <main className="sm-app">
     <div className="sm-topbar"><span>●</span> SOL & MAR PIZZARIA <i>FORNO A LENHA · ARTESANAL</i></div>
     <header className="sm-header">
-      <div className="sm-brand"><img src="/images/logo-sol-e-mar.jpg" alt="Sol & Mar" /><div><b>SOL & MAR</b><small>PIZZARIA</small></div></div>
+      <div className="sm-brand"><span className="sm-brand-mark">S<span>&</span>M</span><div><b>SOL & MAR</b><small>PIZZARIA</small></div></div>
       <div className={acceptingOrders ? "sm-open" : "sm-closed"}><span/> {acceptingOrders ? "Aberto" : "Fechado"}</div>
       <button className="sm-header-cart" onClick={() => setCartOpen(true)} aria-label="Abrir sacola">♧ {totalItems > 0 && <b>{totalItems}</b>}</button>
     </header>
@@ -141,7 +141,7 @@ export default function Home() {
           <a href="https://wa.me/5588994502037" target="_blank" rel="noreferrer">◉ <span>(88) 99450-2037</span></a>
         </div>
       </div>
-      <div className="sm-hero-pizza"><img src="/images/hero-pizza.jpg" alt="Pizza artesanal Sol & Mar"/></div>
+      <div className="sm-hero-pizza">{products.find((item) => item.image_url)?.image_url ? <img src={products.find((item) => item.image_url)!.image_url!} alt="Pizza artesanal Sol & Mar"/> : <div className="sm-hero-pizza-placeholder">🍕</div>}</div>
     </section>
 
     <section className="sm-catalog" id="cardapio">
@@ -157,9 +157,9 @@ export default function Home() {
           const medium = sizes.find((size) => size.size_name === "Média");
           const large = sizes.find((size) => size.size_name === "Grande");
           const currentSize = selectedSizes[product.id] ?? (medium ? "Média" : "Grande");
-          const image = product.image_url || (index % 2 === 0 ? "/images/pizza-salgada.jpg" : "/images/hero-pizza.jpg");
+          const image = product.image_url || products.find((item) => item.image_url)?.image_url || "";
           return <article className="sm-product" key={product.id}>
-            <div className="sm-product-image"><img src={image} alt={product.name} loading="lazy"/></div>
+            <div className="sm-product-image">{image ? <img src={image} alt={product.name} loading="lazy"/> : <span>🍕</span>}</div>
             <div className="sm-product-info">
               <h3>{product.name}</h3>
               <p>{product.description || "Ingredientes selecionados e preparo artesanal."}</p>
@@ -178,7 +178,7 @@ export default function Home() {
     </section>
 
     <section className="sm-hours"><div><span>HORÁRIO DE FUNCIONAMENTO</span><h2>Uma pausa para<br/>um sabor especial.</h2><p>Consulte nossos horários antes de fazer seu pedido.</p></div><button onClick={() => setHoursOpen(true)}>VER HORÁRIOS →</button></section>
-    <footer className="sm-footer"><img src="/images/logo-sol-e-mar.jpg" alt="Sol & Mar"/><div><b>SOL & MAR PIZZARIA</b><small>Seu universo de sabor começa aqui.</small></div><a href="https://wa.me/5588994502037">WhatsApp</a></footer>
+    <footer className="sm-footer"><span className="sm-brand-mark">S<span>&</span>M</span><div><b>SOL & MAR PIZZARIA</b><small>Seu universo de sabor começa aqui.</small></div><a href="https://wa.me/5588994502037">WhatsApp</a></footer>
 
     <nav className="sm-bottom-nav">
       <button className={activeNav === "inicio" ? "active" : ""} onClick={() => { setActiveNav("inicio"); window.scrollTo({ top: 0, behavior: "smooth" }); }}><span>⌂</span><small>Início</small></button>
