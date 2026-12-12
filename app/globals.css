@@ -208,3 +208,23 @@ footer{background:var(--deep);color:white;padding:25px 0}.footer-inner{display:f
  .food-floating-cart strong{font-size:12px}
  .food-footer{padding-bottom:78px}
 }
+
+/* Checkout conectado ao catálogo e ao endpoint seguro de pedidos */
+.food-cover-art{height:100%;display:grid;place-items:center;font-size:clamp(90px,18vw,170px);background:radial-gradient(circle at 50% 45%,#f8d7a9,#e9b879 48%,#b96e3c 100%);text-shadow:0 12px 24px #673b2430}
+.food-product-placeholder{height:100%;min-height:145px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#f7e8d5,#e9d1ad)}
+.food-product-buy button:disabled,.food-primary:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.food-checkout-form{display:flex;flex-direction:column;gap:9px;padding:14px 0}
+.food-checkout-form h3{font-size:12px;color:#28543a;margin:7px 0 1px}
+.food-checkout-form input,.food-checkout-form select,.food-checkout-form textarea{width:100%;min-height:41px;border:1px solid #e1e8df;border-radius:7px;padding:10px 11px;background:#fff;color:#304438;font:inherit;font-size:11px;outline-color:#4b865e}
+.food-checkout-form textarea{min-height:66px;resize:vertical}
+.food-choice-row{display:flex;gap:7px}
+.food-choice-row button{flex:1;border:1px solid #e1e8df;background:#fff;border-radius:7px;padding:10px 7px;color:#627168;font-size:10px;font-weight:700}
+.food-choice-row button.selected{border-color:#245b3c;background:#edf5ee;color:#245b3c}
+.food-grand-total{border-top:1px solid #dce6dc;margin-top:2px;padding-top:15px}
+.food-grand-total b{font-size:21px;color:#245b3c}
+.food-order-success{padding:45px 0;text-align:center;color:#68766c}
+.food-order-success>span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#e6f4e8;color:#247340;font-size:27px;font-weight:800}
+.food-order-success h3{font-size:22px;color:#245b3c;margin:15px 0 7px}
+.food-order-success p{font-size:11px}
+.food-order-success>strong{display:block;color:#245b3c;font-size:23px;margin:15px 0}
+.food-order-success .food-checkout{width:100%;justify-content:center}
