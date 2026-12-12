@@ -88,6 +88,8 @@ export default function Home() {
     if (!customerName.trim() || customerPhone.replace(/\\D/g, "").length < 10) { setFeedback("Informe seu nome e um WhatsApp válido."); return; }
     if (fulfillment === "delivery" && (!selectedNeighborhood || !addressLine.trim() || !addressNumber.trim())) { setFeedback("Informe o bairro, a rua e o número para entrega."); return; }
     if (!cart.length) { setFeedback("Adicione pelo menos um produto à sacola."); return; }
+    const received = cashReceived.trim() ? Number(cashReceived.replace(",", ".")) : total;
+    if (payment === "cash" && (!Number.isFinite(received) || received < total)) { setFeedback("O valor informado para troco precisa ser igual ou maior que o total."); return; }
     const payload: PublicOrderPayload = {
       customer_name: customerName.trim(),
       customer_phone: customerPhone.replace(/\\D/g, ""),
@@ -101,7 +103,7 @@ export default function Home() {
         address_complement: complement.trim(),
         reference_point: referencePoint.trim(),
       } : {}),
-      ...(payment === "cash" && cashReceived.trim() ? { cash_received: Number(cashReceived.replace(",", ".")) } : {}),
+      ...(payment === "cash" ? { cash_received: received } : {}),
       notes: orderNotes.trim(),
     };
     setSubmitting(true);
