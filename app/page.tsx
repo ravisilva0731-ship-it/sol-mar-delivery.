@@ -135,7 +135,7 @@ export default function Home() {
           <span className="food-profile-kicker">CARDÁPIO DIGITAL</span>
           <h1>{catalog?.store?.name ?? "Sol & Mar Pizzaria"}</h1>
           <p>Pizza boa é aquela que reúne todo mundo. 🍕</p>
-          <div className="food-profile-meta"><span>★ <b>Feito com carinho</b></span><i/><span>🛵 Entrega por bairro</span><i/><span>💳 PIX e pagamento na entrega</span></div>
+          <div className="food-profile-meta"><span className={acceptingOrders ? "food-store-status is-open" : "food-store-status"}>{acceptingOrders ? "● Recebendo pedidos" : "● Pedidos fechados no momento"}</span><i/><span>🛵 Entrega por bairro</span><i/><span>💳 PIX e pagamento na entrega</span></div>
         </div>
       </div>
     </section>
