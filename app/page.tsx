@@ -85,14 +85,14 @@ export default function Home() {
   async function submitOrder() {
     setFeedback("");
     if (!catalog || !acceptingOrders) { setFeedback("A loja está fechada para novos pedidos no momento."); return; }
-    if (!customerName.trim() || customerPhone.replace(/\\D/g, "").length < 10) { setFeedback("Informe seu nome e um WhatsApp válido."); return; }
+    if (!customerName.trim() || customerPhone.replace(/\D/g, "").length < 10) { setFeedback("Informe seu nome e um WhatsApp válido."); return; }
     if (fulfillment === "delivery" && (!selectedNeighborhood || !addressLine.trim() || !addressNumber.trim())) { setFeedback("Informe o bairro, a rua e o número para entrega."); return; }
     if (!cart.length) { setFeedback("Adicione pelo menos um produto à sacola."); return; }
     const received = cashReceived.trim() ? Number(cashReceived.replace(",", ".")) : total;
     if (payment === "cash" && (!Number.isFinite(received) || received < total)) { setFeedback("O valor informado para troco precisa ser igual ou maior que o total."); return; }
     const payload: PublicOrderPayload = {
       customer_name: customerName.trim(),
-      customer_phone: customerPhone.replace(/\\D/g, ""),
+      customer_phone: customerPhone.replace(/\D/g, ""),
       fulfillment_type: fulfillment,
       payment_method: payment,
       items: cart.map((line) => ({ product_ids: [line.product.id], size_name: line.size, quantity: line.quantity })),
