@@ -228,3 +228,6 @@ footer{background:var(--deep);color:white;padding:25px 0}.footer-inner{display:f
 .food-order-success p{font-size:11px}
 .food-order-success>strong{display:block;color:#245b3c;font-size:23px;margin:15px 0}
 .food-order-success .food-checkout{width:100%;justify-content:center}
+
+.food-store-status{color:#a34b2b!important;font-weight:800}
+.food-store-status.is-open{color:#277443!important}
